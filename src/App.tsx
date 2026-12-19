@@ -38,7 +38,7 @@ function WhatsApp({ size = 19 }: { size?: number }) {
 
 function Brand({ light = false }: { light?: boolean }) {
   return <a href="/#home" className="inline-flex min-h-11 items-center gap-3 rounded-lg">
-    <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${light ? 'bg-[#bde4a8] text-[#183d20]' : 'bg-pine text-white'}`}><Sprout size={23} aria-hidden="true" /></span>
+    <span className={`grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl p-1 ${light ? 'bg-white' : 'border border-line bg-white'}`}><img src="/images/logo.png" alt="" aria-hidden="true" width={40} height={40} className="size-full object-contain" /></span>
     <span><span className={`block text-sm leading-tight font-extrabold sm:text-base ${light ? 'text-white' : 'text-ink'}`}>{store.name}</span>
       <span className={`mt-0.5 block text-xs font-semibold ${light ? 'text-[#d8e8d4]' : 'text-muted'}`}>Toko Pertanian</span></span>
   </a>
@@ -96,7 +96,7 @@ function Hero() {
         <figure className="relative isolate overflow-hidden rounded-[24px] bg-[#dbe6d5] shadow-[0_16px_34px_-22px_#23442b78]">
           <Photo src="/images/farm.webp" alt="Petani bertopi caping merawat tanaman di lahan hijau dengan pegunungan di kejauhan" hero className="aspect-[1.38] w-full object-cover sm:aspect-[1.54] lg:aspect-[1.52]" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#102310] to-transparent" />
-          <figcaption className="absolute inset-x-4 bottom-4 flex items-center gap-2 text-sm font-semibold text-white sm:inset-x-5 sm:bottom-5"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#d2edc0] text-ink"><Sprout size={17} aria-hidden="true" /></span>{store.slogan}</figcaption>
+          <figcaption className="absolute inset-x-4 bottom-4 flex items-center gap-2 text-sm font-semibold text-white sm:inset-x-5 sm:bottom-5"><span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-white p-1"><img src="/images/logo.png" alt="" aria-hidden="true" width={32} height={32} className="size-full object-contain" /></span>{store.slogan}</figcaption>
         </figure>
       </div>
     </section>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   ...(store.siteUrl ? { metadataBase: new URL(store.siteUrl) } : {}),
   title: { default: title, template: `%s | ${store.name}` },
   description: store.description,
-  icons: { icon: '/sagara.svg' },
+  icons: { icon: '/images/logo.png' },
   openGraph: {
     type: 'website',
     locale: 'id_ID',
