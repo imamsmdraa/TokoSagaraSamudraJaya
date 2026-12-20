@@ -38,11 +38,15 @@ export default function Catalog({ onMessage }: CatalogProps) {
   const [query, setQuery] = useState('')
 
   const normalizedQuery = query.trim().toLocaleLowerCase('id')
-  const visibleProducts = products.filter(
-    product =>
-      (category === 'Semua Produk' || product.kategori === category) &&
-      product.nama.toLocaleLowerCase('id').includes(normalizedQuery),
-  )
+  const visibleProducts = products.filter(product => {
+    const matchesCategory = category === 'Semua Produk' || product.kategori === category
+    if (!matchesCategory) return false
+    if (!normalizedQuery) return true
+
+    return [product.nama, product.kategori, product.deskripsi, product.manfaat].some(field =>
+      field.toLocaleLowerCase('id').includes(normalizedQuery),
+    )
+  })
 
   function resetFilters() {
     setCategory('Semua Produk')

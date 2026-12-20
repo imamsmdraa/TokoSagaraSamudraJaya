@@ -22,7 +22,7 @@ Sagara_Samudra_Jaya/
 │   ├── main.tsx                   # Entrypoint React untuk mode Vite
 │   ├── App.tsx                    # Komponen utama pengatur halaman, navigasi produk, & WhatsApp
 │   ├── index.css                  # Entrypoint Tailwind CSS v4, tema warna, font, dan style dasar
-│   ├── products.ts                # Daftar kategori & data lengkap katalog produk (35 produk)
+│   ├── products.ts                # Daftar kategori & data lengkap katalog produk (45 produk)
 │   ├── store.ts                   # Data profil toko (nama, slogan, WA, alamat, jam) & helper WA
 │   ├── vite-env.d.ts              # Deklarasi tipe bawaan Vite
 │   ├── app/                       # Entrypoint & routing Next.js App Router (static export)
