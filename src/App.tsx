@@ -223,7 +223,7 @@ function Footer({ onChat }: { onChat: () => void }) {
     <div className={`${container} grid gap-7 py-9 sm:grid-cols-[1.35fr_.8fr_1fr]`}>
       <div><Brand light /><p className="mt-3 max-w-xs text-sm text-[#d8e8d4]">{store.slogan}</p></div>
       <div><h2 className="text-sm font-bold">Jelajahi</h2><div className="mt-1 flex flex-wrap gap-x-4">{nav.slice(1).map(([label, id]) => <a key={id} href={`/#${id}`} className="inline-flex min-h-11 items-center text-sm text-[#d8e8d4] hover:underline">{label}</a>)}</div></div>
-      <div><h2 className="text-sm font-bold">Hubungi Toko</h2><p className="mt-2 text-sm text-[#d8e8d4]">{store.address || 'Brangkolo - Sumbawa - Nusa Tenggara Barat.'}</p><button type="button" onClick={onChat} className="inline-flex min-h-11 items-center gap-2 rounded text-sm text-[#d8e8d4] hover:underline"><WhatsApp size={17} />{store.whatsapp ? `+${store.whatsapp.replace(/\D/g, '')}` : 'WhatsApp'}</button></div>
+      <div><h2 className="text-sm font-bold">Hubungi Toko</h2><p className="mt-2 text-sm text-[#d8e8d4]">{store.address || 'Brangkolo - Sumbawa - Nusa Tenggara Baratf.'}</p><button type="button" onClick={onChat} className="inline-flex min-h-11 items-center gap-2 rounded text-sm text-[#d8e8d4] hover:underline"><WhatsApp size={17} />{store.whatsapp ? `+${store.whatsapp.replace(/\D/g, '')}` : 'WhatsApp'}</button></div>
     </div>
     <div className="border-t border-[#46634c]"><p className={`${container} py-5 text-sm text-[#d8e8d4]`}>&copy; {new Date().getFullYear()} {store.name}.</p></div>
   </footer>
