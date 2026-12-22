@@ -27,11 +27,21 @@ export default function App({ initialProduct, resolveBrowserPath = false }: AppP
   const [unknownPath, setUnknownPath] = useState(false)
   const [draft, setDraft] = useState('')
   const [showTop, setShowTop] = useState(false)
+  const [dark, setDark] = useState(false)
   const focusOriginRef = useRef<HTMLElement | null>(null)
 
   const product = initialProduct ?? previewProduct
 
   useEffect(() => {
+    const savedTheme = localStorage.getItem('theme')
+    const prefersDark = savedTheme
+      ? savedTheme === 'dark'
+      : document.documentElement.classList.contains('dark') ||
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+
+    setDark(prefersDark)
+    document.documentElement.classList.toggle('dark', prefersDark)
+
     if (resolveBrowserPath && window.location.pathname.startsWith('/produk/')) {
       const normalizedPath = window.location.pathname.replace(/\/$/, '')
       const matchedProduct = products.find(
@@ -49,6 +59,19 @@ export default function App({ initialProduct, resolveBrowserPath = false }: AppP
     window.addEventListener('scroll', syncScroll, { passive: true })
     return () => window.removeEventListener('scroll', syncScroll)
   }, [resolveBrowserPath])
+
+  function toggleTheme() {
+    setDark(previous => {
+      const next = !previous
+      document.documentElement.classList.toggle('dark', next)
+      try {
+        localStorage.setItem('theme', next ? 'dark' : 'light')
+      } catch {
+        // Abaikan jika penyimpanan lokal dibatasi browser.
+      }
+      return next
+    })
+  }
 
   function openWhatsApp(value = generalMessage) {
     const url = whatsappUrl(value)
@@ -98,7 +121,12 @@ export default function App({ initialProduct, resolveBrowserPath = false }: AppP
 
   return (
     <>
-      <Header detail={Boolean(product) || unknownPath} onChat={() => openWhatsApp()} />
+      <Header
+        detail={Boolean(product) || unknownPath}
+        dark={dark}
+        onToggleTheme={toggleTheme}
+        onChat={() => openWhatsApp()}
+      />
       {content}
       <Footer onChat={() => openWhatsApp()} />
 
@@ -108,7 +136,7 @@ export default function App({ initialProduct, resolveBrowserPath = false }: AppP
             type="button"
             aria-label="Kembali ke atas"
             onClick={() => window.scrollTo({ top: 0 })}
-            className="grid size-11 place-items-center rounded-full border border-line bg-white text-pine shadow-sm hover:bg-[#ecf4e8]"
+            className="grid size-11 place-items-center rounded-full border border-line bg-white text-pine shadow-sm hover:bg-[#ecf4e8] dark:bg-[#17261c] dark:text-[#7cd980] dark:hover:bg-[#1f3426]"
           >
             <ArrowUp size={19} aria-hidden="true" />
           </button>
