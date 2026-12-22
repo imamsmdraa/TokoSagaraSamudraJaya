@@ -6,9 +6,9 @@ import { containerClass, headingClass, kickerClass } from './ui'
 
 export default function About() {
   return (
-    <section id="tentang" className="bg-[#f1f5ed] py-14 lg:py-20">
+    <section id="tentang" className="bg-[#f1f5ed] py-14 lg:py-20 dark:bg-[#122017]">
       <div className={`${containerClass} grid items-center gap-9 md:grid-cols-[.95fr_1.05fr] lg:gap-16`}>
-        <figure className="relative overflow-hidden rounded-[24px] bg-[#dce9d6]">
+        <figure className="relative overflow-hidden rounded-[24px] bg-[#dce9d6] dark:bg-[#1a2b20]">
           <Photo
             src="/images/farm.webp"
             alt="Barisan tanaman hijau di lahan pertanian"
@@ -26,7 +26,11 @@ export default function About() {
           <ul className="mt-5 grid gap-2 sm:grid-cols-2">
             {categories.map(label => (
               <li key={label} className="flex items-center gap-2 text-sm font-semibold text-ink">
-                <Check size={17} className="shrink-0 text-pine" aria-hidden="true" />
+                <Check
+                  size={17}
+                  className="shrink-0 text-pine dark:text-[#7cd980]"
+                  aria-hidden="true"
+                />
                 {label}
               </li>
             ))}

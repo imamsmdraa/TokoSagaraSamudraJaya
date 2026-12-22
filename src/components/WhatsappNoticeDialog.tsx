@@ -23,7 +23,7 @@ export default function WhatsappNoticeDialog({ draft, onClose }: WhatsappNoticeD
       aria-labelledby="notice-title"
       onClose={onClose}
       onCancel={onClose}
-      className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-line bg-white p-6 text-ink shadow-xl backdrop:bg-[#142615a6]"
+      className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-line bg-white p-6 text-ink shadow-xl backdrop:bg-[#142615a6] dark:bg-[#142219] dark:backdrop:bg-[#000000b3]"
     >
       <div className="flex items-center justify-between gap-4">
         <h2 id="notice-title" className="text-xl font-extrabold">
@@ -32,7 +32,7 @@ export default function WhatsappNoticeDialog({ draft, onClose }: WhatsappNoticeD
         <button
           onClick={onClose}
           aria-label="Tutup pemberitahuan"
-          className="grid size-11 shrink-0 place-items-center rounded-xl text-pine hover:bg-[#eaf3e5]"
+          className="grid size-11 shrink-0 place-items-center rounded-xl text-pine hover:bg-[#eaf3e5] dark:text-[#7cd980] dark:hover:bg-[#1f3426]"
         >
           <X size={20} />
         </button>

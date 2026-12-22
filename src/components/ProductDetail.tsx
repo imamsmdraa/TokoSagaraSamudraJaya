@@ -19,7 +19,7 @@ export default function ProductDetail({ product, onChat }: ProductDetailProps) {
       </Button>
 
       <article className="grid gap-8 md:grid-cols-[.95fr_1.05fr] lg:gap-14">
-        <div className="overflow-hidden rounded-[24px] border border-line bg-[#f3f5e9]">
+        <div className="overflow-hidden rounded-[24px] border border-line bg-[#f3f5e9] dark:bg-[#e8efe0]">
           <Photo
             key={product.id}
             src={product.gambar}

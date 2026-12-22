@@ -30,7 +30,7 @@ export default function FaqSection() {
         <p className="mt-3 max-w-sm text-base text-muted">
           Informasi untuk membantu Anda berbelanja lewat katalog kami.
         </p>
-        <aside className="mt-6 rounded-2xl bg-[#f1f5ed] p-5">
+        <aside className="mt-6 rounded-2xl bg-[#f1f5ed] p-5 dark:border dark:border-line dark:bg-[#142219]">
           <h3 className="text-base font-bold">Testimoni Pelanggan</h3>
           <p className="mt-1 text-sm text-muted">Belum ada testimoni yang dipublikasikan.</p>
         </aside>
@@ -38,12 +38,15 @@ export default function FaqSection() {
 
       <div className="grid gap-3">
         {faqs.map(([title, description]) => (
-          <details key={title} className="group rounded-2xl border border-line bg-white">
+          <details
+            key={title}
+            className="group rounded-2xl border border-line bg-white dark:bg-[#142219]"
+          >
             <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-3 text-sm font-bold [&::-webkit-details-marker]:hidden">
               {title}
               <ChevronDown
                 size={19}
-                className="shrink-0 text-pine group-open:rotate-180"
+                className="shrink-0 text-pine group-open:rotate-180 dark:text-[#7cd980]"
                 aria-hidden="true"
               />
             </summary>

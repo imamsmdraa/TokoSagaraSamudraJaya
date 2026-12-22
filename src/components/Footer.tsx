@@ -8,7 +8,7 @@ type FooterProps = {
 
 export default function Footer({ onChat }: FooterProps) {
   return (
-    <footer className="bg-[#183522] text-white">
+    <footer className="bg-[#183522] text-white dark:border-t dark:border-line dark:bg-[#09110c]">
       <div className={`${containerClass} grid gap-7 py-9 sm:grid-cols-[1.35fr_.8fr_1fr]`}>
         <div>
           <Brand light />

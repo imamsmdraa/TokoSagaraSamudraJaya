@@ -38,7 +38,10 @@ export default function ContactSection({ onMessage }: ContactSectionProps) {
   }
 
   return (
-    <section id="kontak" className="border-t border-line bg-[#f5f8f2] py-14 lg:py-20">
+    <section
+      id="kontak"
+      className="border-t border-line bg-[#f5f8f2] py-14 lg:py-20 dark:bg-[#122017]"
+    >
       <div className={containerClass}>
         <p className={kickerClass}>Kontak & Lokasi</p>
         <h2 className={`${headingClass} mt-3`}>Hubungi Kami</h2>
@@ -47,11 +50,15 @@ export default function ContactSection({ onMessage }: ContactSectionProps) {
         </p>
 
         <div className="mt-7 grid items-start gap-5 md:grid-cols-2">
-          <div className="overflow-hidden rounded-2xl border border-line bg-white">
+          <div className="overflow-hidden rounded-2xl border border-line bg-white dark:bg-[#142219]">
             <dl className="grid gap-4 p-6">
               {contactItems.map(({ icon: ContactIcon, title, text }) => (
                 <div key={title} className="grid grid-cols-[auto_1fr] gap-x-3">
-                  <ContactIcon className="row-span-2 mt-0.5 text-pine" size={19} aria-hidden="true" />
+                  <ContactIcon
+                    className="row-span-2 mt-0.5 text-pine dark:text-[#7cd980]"
+                    size={19}
+                    aria-hidden="true"
+                  />
                   <dt className="text-sm font-bold">{title}</dt>
                   <dd className="text-sm text-muted">{text}</dd>
                 </div>
@@ -67,7 +74,7 @@ export default function ContactSection({ onMessage }: ContactSectionProps) {
                 className="h-56 w-full border-0"
               />
             ) : (
-              <div className="grid min-h-36 place-content-center justify-items-center gap-2 border-t border-line bg-[#eaf3e5] p-4 text-center text-sm font-semibold text-pine">
+              <div className="grid min-h-36 place-content-center justify-items-center gap-2 border-t border-line bg-[#eaf3e5] p-4 text-center text-sm font-semibold text-pine dark:bg-[#192d20] dark:text-[#7cd980]">
                 <MapPin aria-hidden="true" />
                 Peta tampil setelah lokasi toko ditambahkan.
               </div>
@@ -76,7 +83,7 @@ export default function ContactSection({ onMessage }: ContactSectionProps) {
 
           <form
             onSubmit={handleSubmit}
-            className="grid gap-4 rounded-2xl border border-line bg-white p-6"
+            className="grid gap-4 rounded-2xl border border-line bg-white p-6 dark:bg-[#142219]"
           >
             <h3 className="text-xl font-extrabold">Kirim Pesan</h3>
             <label className="grid gap-2 text-sm font-semibold">
