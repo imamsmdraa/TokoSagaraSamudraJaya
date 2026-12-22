@@ -12,6 +12,13 @@
     <meta property="og:description" content="Solusi lengkap kebutuhan pertanian Anda. Jelajahi katalog dan pesan melalui WhatsApp." />
     <meta property="og:image" content="/images/farm.webp" />
     <link rel="icon" href="/images/logo.png" type="image/png" />
+    <script>
+      try {
+        const saved = localStorage.getItem('theme')
+        const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.classList.toggle('dark', dark)
+      } catch {}
+    </script>
     <!-- figma:head-end -->
   </head>
   <body>
