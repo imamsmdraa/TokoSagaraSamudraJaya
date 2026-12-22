@@ -43,6 +43,7 @@ Sagara_Samudra_Jaya/
 │       ├── ContactSection.tsx     # Informasi alamat/WA/jam, peta Google Maps, & form pesan WA
 │       ├── ProductDetail.tsx      # Tampilan detail produk tunggal (`/produk/<slug>/`)
 │       ├── Footer.tsx             # Footer dengan logo, tautan jelajahi, kontak toko, & hak cipta
+│       ├── ThemeToggle.tsx        # Tombol ikon pengalih mode terang/gelap (Bulan/Matahari)
 │       └── WhatsappNoticeDialog.tsx # Modal draf pesan jika nomor WhatsApp belum tersedia
 ├── index.html                     # Dokumen HTML shell untuk mode Vite
 ├── package.json                   # Daftar dependensi & script npm/pnpm
@@ -89,6 +90,7 @@ Sagara_Samudra_Jaya/
 | `src/components/ContactSection.tsx` | Menampilkan alamat toko, nomor WhatsApp, jam operasional, peta Google Maps tersemat (*embed*), serta formulir kirim pesan yang langsung diteruskan ke WhatsApp. |
 | `src/components/ProductDetail.tsx` | Halaman detail untuk satu produk tertentu (foto kemasan, kategori, nama, deskripsi, manfaat, catatan ilustrasi, dan tombol *Pesan via WhatsApp*). |
 | `src/components/Footer.tsx` | Bagian bawah halaman berwarna hijau gelap berisi `Brand`, tautan navigasi cepat, alamat & tombol WhatsApp toko, serta informasi hak cipta. |
+| `src/components/ThemeToggle.tsx` | Tombol ikon (Bulan/Matahari) di samping tombol "Hubungi via WhatsApp" untuk beralih antara mode terang dan mode gelap (disimpan di `localStorage`). |
 | `src/components/WhatsappNoticeDialog.tsx` | Dialog modal cadangan (`<dialog>`) yang menampilkan draf pesan siap salin apabila nomor WhatsApp di `src/store.ts` sedang kosong atau tidak valid. |
 
 ### 3. Routing Next.js Static Export (`src/app/`)
