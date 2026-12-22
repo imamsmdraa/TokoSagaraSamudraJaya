@@ -69,7 +69,7 @@ export default function Catalog({ onMessage }: CatalogProps) {
         <label className="relative block w-full sm:w-[315px]">
           <span className="sr-only">Cari nama produk</span>
           <Search
-            className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-pine"
+            className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-pine dark:text-[#7cd980]"
             size={19}
             aria-hidden="true"
           />
@@ -78,7 +78,7 @@ export default function Catalog({ onMessage }: CatalogProps) {
             placeholder="Cari nama produk..."
             value={query}
             onChange={event => setQuery(event.target.value)}
-            className={`${inputClass} bg-[#f9faf7] pl-12`}
+            className={`${inputClass} bg-[#f9faf7] pl-12 dark:bg-[#17261c]`}
           />
         </label>
       </div>
@@ -95,8 +95,8 @@ export default function Catalog({ onMessage }: CatalogProps) {
               onClick={() => setCategory(label)}
               className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition-colors ${
                 isSelected
-                  ? 'border-pine bg-pine text-white'
-                  : 'border-line bg-white text-[#354a38] hover:border-pine hover:bg-[#f0f6ed]'
+                  ? 'border-pine bg-pine text-white dark:border-[#36963d] dark:bg-[#2e8534]'
+                  : 'border-line bg-white text-[#354a38] hover:border-pine hover:bg-[#f0f6ed] dark:bg-[#152319] dark:text-[#cfe0d2] dark:hover:border-[#5bbd62] dark:hover:bg-[#1d3123]'
               }`}
             >
               <Icon size={16} aria-hidden="true" />
@@ -122,29 +122,32 @@ export default function Catalog({ onMessage }: CatalogProps) {
           {visibleProducts.map(product => (
             <article
               key={product.id}
-              className="group flex flex-col overflow-hidden rounded-[18px] border border-line bg-white shadow-[0_3px_12px_#23332609] transition-shadow hover:shadow-[0_10px_25px_#23332617]"
+              className="group flex flex-col overflow-hidden rounded-[18px] border border-line bg-white shadow-[0_3px_12px_#23332609] transition-shadow hover:shadow-[0_10px_25px_#23332617] dark:bg-[#142219] dark:shadow-[0_4px_14px_#00000040] dark:hover:shadow-[0_10px_26px_#00000066]"
             >
               <a
                 href={detailUrl(product)}
                 aria-label={`Lihat detail ${product.nama}`}
-                className="relative block overflow-hidden bg-[#f3f5e9] focus-visible:outline-offset-[-4px]"
+                className="relative block overflow-hidden bg-[#f3f5e9] focus-visible:outline-offset-[-4px] dark:bg-[#e8efe0]"
               >
                 <Photo
                   src={product.gambar}
                   alt={`Ilustrasi kemasan ${product.nama}`}
                   className="aspect-[1.35] w-full object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
                 />
-                <span className="absolute right-3 bottom-3 grid size-8 place-items-center rounded-full bg-white text-pine">
+                <span className="absolute right-3 bottom-3 grid size-8 place-items-center rounded-full bg-white text-pine shadow-xs dark:bg-[#142219] dark:text-[#7cd980]">
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </span>
               </a>
 
               <div className="flex flex-1 flex-col p-4">
-                <span className="mb-2.5 self-start rounded-full bg-[#eaf3e5] px-2.5 py-1 text-xs font-bold text-pine">
+                <span className="mb-2.5 self-start rounded-full bg-[#eaf3e5] px-2.5 py-1 text-xs font-bold text-pine dark:bg-[#1d3424] dark:text-[#86e08a]">
                   {product.kategori}
                 </span>
                 <h3 className="text-lg leading-tight font-extrabold tracking-tight">
-                  <a className="hover:text-pine hover:underline" href={detailUrl(product)}>
+                  <a
+                    className="hover:text-pine hover:underline dark:hover:text-[#7cd980]"
+                    href={detailUrl(product)}
+                  >
                     {product.nama}
                   </a>
                 </h3>
@@ -159,8 +162,8 @@ export default function Catalog({ onMessage }: CatalogProps) {
           ))}
         </div>
       ) : (
-        <div className="mt-4 grid justify-items-center gap-3 rounded-2xl border border-dashed border-line bg-[#f8faf6] px-5 py-10 text-center">
-          <Search className="text-pine" aria-hidden="true" />
+        <div className="mt-4 grid justify-items-center gap-3 rounded-2xl border border-dashed border-line bg-[#f8faf6] px-5 py-10 text-center dark:bg-[#142219]">
+          <Search className="text-pine dark:text-[#7cd980]" aria-hidden="true" />
           <h3 className="text-xl font-bold">Produk tidak ditemukan</h3>
           <p className="text-sm text-muted">
             Coba kata kunci lain atau pilih kategori yang berbeda.

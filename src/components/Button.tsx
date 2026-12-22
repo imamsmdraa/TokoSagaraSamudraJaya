@@ -2,10 +2,11 @@ import { Slot } from '@radix-ui/react-slot'
 import type { ComponentProps } from 'react'
 
 const variants = {
-  primary: 'bg-pine text-white hover:bg-[#24692e]',
-  outline: 'border border-[#bfcebc] bg-white/55 text-ink hover:bg-white',
-  soft: 'bg-[#edf5e9] text-pine hover:bg-[#e0eedb]',
-  ghost: 'text-pine hover:bg-[#edf5e9]',
+  primary: 'bg-pine text-white hover:bg-[#24692e] dark:bg-[#2e8534] dark:hover:bg-[#389a3e]',
+  outline:
+    'border border-[#bfcebc] bg-white/55 text-ink hover:bg-white dark:border-[#34513d] dark:bg-[#17261c]/75 dark:hover:bg-[#1e3124]',
+  soft: 'bg-[#edf5e9] text-pine hover:bg-[#e0eedb] dark:bg-[#1c3323] dark:text-[#86e08a] dark:hover:bg-[#24402c]',
+  ghost: 'text-pine hover:bg-[#edf5e9] dark:text-[#86e08a] dark:hover:bg-[#1c3323]',
 }
 
 type ButtonProps = ComponentProps<'button'> & {

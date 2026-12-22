@@ -72,7 +72,7 @@ export function Photo({
   if (failed) {
     return (
       <div
-        className={`grid place-content-center justify-items-center gap-2 bg-[#e8f0e4] text-center text-sm text-pine ${className}`}
+        className={`grid place-content-center justify-items-center gap-2 bg-[#e8f0e4] text-center text-sm text-pine dark:bg-[#17261c] dark:text-[#7cd980] ${className}`}
       >
         <ImageOff aria-hidden="true" />
         Gambar tidak tersedia
